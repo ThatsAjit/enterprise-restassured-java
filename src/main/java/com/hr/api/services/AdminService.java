@@ -8,7 +8,7 @@ import java.util.Map;
 
 import static io.restassured.RestAssured.given;
 
-/** /api/v2/admin: job titles and system users. */
+/** /api/v2/admin: job titles, system users, employment statuses and locations. */
 public class AdminService {
 
     private final ApiClient client;
@@ -37,5 +37,13 @@ public class AdminService {
 
     public Response usersNamed(String username) {
         return given().spec(client.spec()).queryParam("username", username).get("/api/v2/admin/users");
+    }
+
+    public Response employmentStatuses(int limit) {
+        return given().spec(client.spec()).queryParam("limit", limit).get("/api/v2/admin/employment-statuses");
+    }
+
+    public Response locations(int limit) {
+        return given().spec(client.spec()).queryParam("limit", limit).get("/api/v2/admin/locations");
     }
 }

@@ -25,7 +25,7 @@ Notes:
   characters, enforced by the API) and never rely on existing employees.
 - Validation failures and unknown ids are both reported as `422 Invalid Parameter` with the offending field names.
 
-## Features and scenarios (16)
+## Features and scenarios (22)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -45,6 +45,12 @@ Notes:
 | admin | A job title can be created and deleted |
 | admin | A duplicate job title is rejected |
 | admin | The administrator account is listed with the Admin role |
+| emergency-contacts (`@contacts`) | An emergency contact can be added to an employee |
+| emergency-contacts | The emergency contacts of an employee are listed with a total |
+| emergency-contacts | An emergency contact needs a name |
+| emergency-contacts | Deleting an emergency contact empties the list |
+| emergency-contacts | Employment statuses are listed with ids and names |
+| emergency-contacts | Locations are listed with their city and country |
 
 Responses are also validated against JSON schemas in `src/test/resources/schemas`.
 

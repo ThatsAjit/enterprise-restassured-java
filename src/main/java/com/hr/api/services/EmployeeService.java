@@ -8,7 +8,7 @@ import java.util.Map;
 
 import static io.restassured.RestAssured.given;
 
-/** /api/v2/pim/employees: list, search, create, personal details, delete. */
+/** /api/v2/pim/employees: list, search, create, personal details, emergency contacts, delete. */
 public class EmployeeService {
 
     private final ApiClient client;
@@ -43,5 +43,17 @@ public class EmployeeService {
 
     public Response delete(List<Integer> empNumbers) {
         return given().spec(client.spec()).body(Map.of("ids", empNumbers)).delete("/api/v2/pim/employees");
+    }
+
+    public Response emergencyContacts(int empNumber) {
+        return given().spec(client.spec()).get("/api/v2/pim/employees/{n}/emergency-contacts", empNumber);
+    }
+
+    public Response addEmergencyContact(int empNumber, Map<String, Object> contact) {
+        return given().spec(client.spec()).body(contact).post("/api/v2/pim/employees/{n}/emergency-contacts", empNumber);
+    }
+
+    public Response deleteEmergencyContacts(int empNumber, List<Integer> ids) {
+        return given().spec(client.spec()).body(Map.of("ids", ids)).delete("/api/v2/pim/employees/{n}/emergency-contacts", empNumber);
     }
 }
